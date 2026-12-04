@@ -35,7 +35,7 @@ collections:
               - name: category
                 label: Category
                 widget: select
-                options: [Living, Dining, Bedroom, Office, Outdoor, Kids, Decor]
+                options: [Living, Dining, Bedroom, Kitchen, Office, Outdoor, Kids, Decor]
               - {name: price, label: Price (numbers only), widget: number, value_type: int, min: 0}
               - {name: photo, label: Main photo, widget: image, required: false, hint: "Landscape photos look best. Keep each photo under 500 KB."}
               - name: gallery
