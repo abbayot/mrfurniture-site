@@ -1,18 +1,7 @@
 {
   "products": [
     {
-      "name": "Kito three-seater sofa",
-      "category": "Living",
-      "price": 3300000,
-      "tag": "Bestseller",
-      "in_stock": true,
-      "description": "Deep seats, feather-wrapped cushions and a hardwood frame.",
-      "photo": "",
-      "gallery": [],
       "size": "W 220 × D 92 × H 84 cm",
-      "build": "Mvule hardwood frame",
-      "detail": "Removable, washable covers",
-      "drawing": "sofa",
       "finishes": [
         {
           "name": "Sage linen",
@@ -34,21 +23,21 @@
           "colour": "#a8553a",
           "photo": ""
         }
-      ]
-    },
-    {
-      "name": "Lulu armchair",
-      "category": "Living",
-      "price": 1250000,
-      "tag": "",
-      "in_stock": true,
-      "description": "A compact reading chair with a high back and solid arms.",
+      ],
+      "price": 3300000,
+      "name": "Kito three-seater sofa",
+      "build": "Mvule hardwood frame",
+      "detail": "Removable, washable covers",
       "photo": "",
       "gallery": [],
+      "tag": "Bestseller",
+      "in_stock": true,
+      "description": "Deep seats, feather-wrapped cushions and a hardwood frame.",
+      "drawing": "sofa",
+      "category": "Living"
+    },
+    {
       "size": "W 82 × D 84 × H 90 cm",
-      "build": "Beech frame, pocket springs",
-      "detail": "Fits beside any sofa",
-      "drawing": "arm",
       "finishes": [
         {
           "name": "Terracotta velvet",
@@ -70,21 +59,52 @@
           "colour": "#2f3a55",
           "photo": ""
         }
-      ]
+      ],
+      "price": 1250000,
+      "name": "Lulu armchair",
+      "build": "Beech frame, pocket springs",
+      "detail": "Fits beside any sofa",
+      "photo": "",
+      "gallery": [],
+      "tag": "",
+      "in_stock": true,
+      "description": "A compact reading chair with a high back and solid arms.",
+      "drawing": "arm",
+      "category": "Living"
     },
     {
-      "name": "Jamaa dining set for six",
-      "category": "Dining",
+      "size": "Table L 180 × W 90 × H 76 cm",
+      "finishes": [
+        {
+          "name": "Walnut",
+          "colour": "#6b4226",
+          "photo": ""
+        },
+        {
+          "name": "Natural oak",
+          "colour": "#c08a55",
+          "photo": ""
+        },
+        {
+          "name": "Ebony",
+          "colour": "#2e2420",
+          "photo": ""
+        }
+      ],
       "price": 4350000,
+      "name": "Jamaa dining set for six",
+      "build": "6 chairs, seat H 46 cm",
+      "detail": "Seats 6, or 8 at a squeeze",
+      "photo": "",
+      "gallery": [],
       "tag": "Family pick",
       "in_stock": true,
       "description": "A long table and six chairs for family meals and guests.",
-      "photo": "",
-      "gallery": [],
-      "size": "Table L 180 × W 90 × H 76 cm",
-      "build": "6 chairs, seat H 46 cm",
-      "detail": "Seats 6, or 8 at a squeeze",
       "drawing": "dining",
+      "category": "Dining"
+    },
+    {
+      "size": "Fits 160 × 200 cm mattress",
       "finishes": [
         {
           "name": "Walnut",
@@ -101,21 +121,21 @@
           "colour": "#2e2420",
           "photo": ""
         }
-      ]
-    },
-    {
-      "name": "Usiku queen bed",
-      "category": "Bedroom",
+      ],
       "price": 2750000,
+      "name": "Usiku queen bed",
+      "build": "Padded linen headboard",
+      "detail": "Under-bed clearance 18 cm",
+      "photo": "/images/uploads/whatsapp-image-2026-12-04-at-7.36.37-pm.jpeg",
+      "gallery": [],
       "tag": "New",
       "in_stock": true,
       "description": "A padded headboard on a low, solid frame with slatted base.",
-      "photo": "",
-      "gallery": [],
-      "size": "Fits 160 × 200 cm mattress",
-      "build": "Padded linen headboard",
-      "detail": "Under-bed clearance 18 cm",
       "drawing": "bed",
+      "category": "Bedroom"
+    },
+    {
+      "size": "W 120 × D 65 × H 42 cm",
       "finishes": [
         {
           "name": "Walnut",
@@ -132,30 +152,30 @@
           "colour": "#2e2420",
           "photo": ""
         }
-      ]
-    },
-    {
-      "name": "Ova coffee table",
-      "category": "Living",
+      ],
       "price": 850000,
+      "name": "Ova coffee table",
+      "build": "Solid hardwood, oiled",
+      "detail": "Lower storage shelf",
+      "photo": "",
+      "gallery": [],
       "tag": "",
       "in_stock": true,
       "description": "An oval top on splayed legs, with a lower shelf for books.",
-      "photo": "",
-      "gallery": [],
-      "size": "W 120 × D 65 × H 42 cm",
-      "build": "Solid hardwood, oiled",
-      "detail": "Lower storage shelf",
       "drawing": "coffee",
+      "category": "Living"
+    },
+    {
+      "size": "W 46 × D 50 × H 84 cm",
       "finishes": [
-        {
-          "name": "Walnut",
-          "colour": "#6b4226",
-          "photo": ""
-        },
         {
           "name": "Natural oak",
           "colour": "#c08a55",
+          "photo": ""
+        },
+        {
+          "name": "Walnut",
+          "colour": "#6b4226",
           "photo": ""
         },
         {
@@ -163,21 +183,21 @@
           "colour": "#2e2420",
           "photo": ""
         }
-      ]
-    },
-    {
-      "name": "Pembe dining chair",
-      "category": "Dining",
+      ],
       "price": 320000,
+      "name": "Pembe dining chair",
+      "build": "Seat H 46 cm",
+      "detail": "Stackable up to 4",
+      "photo": "",
+      "gallery": [],
       "tag": "",
       "in_stock": true,
       "description": "A light, strong chair with a curved back. Sold singly.",
-      "photo": "",
-      "gallery": [],
-      "size": "W 46 × D 50 × H 84 cm",
-      "build": "Seat H 46 cm",
-      "detail": "Stackable up to 4",
       "drawing": "chair",
+      "category": "Dining"
+    },
+    {
+      "size": "W 120 × D 58 × H 200 cm",
       "finishes": [
         {
           "name": "Natural oak",
@@ -194,21 +214,21 @@
           "colour": "#2e2420",
           "photo": ""
         }
-      ]
-    },
-    {
-      "name": "Kabati two-door wardrobe",
-      "category": "Bedroom",
+      ],
       "price": 2400000,
+      "name": "Kabati two-door wardrobe",
+      "build": "Soft-close hinges",
+      "detail": "Brass handles",
+      "photo": "",
+      "gallery": [],
       "tag": "",
       "in_stock": true,
       "description": "Hanging rail, four shelves and a drawer behind two doors.",
-      "photo": "",
-      "gallery": [],
-      "size": "W 120 × D 58 × H 200 cm",
-      "build": "Soft-close hinges",
-      "detail": "Brass handles",
       "drawing": "ward",
+      "category": "Bedroom"
+    },
+    {
+      "size": "W 90 × D 35 × H 190 cm",
       "finishes": [
         {
           "name": "Natural oak",
@@ -225,30 +245,30 @@
           "colour": "#2e2420",
           "photo": ""
         }
-      ]
-    },
-    {
-      "name": "Stack bookshelf",
-      "category": "Living",
+      ],
       "price": 1000000,
+      "name": "Stack bookshelf",
+      "build": "Adjustable shelves",
+      "detail": "Wall anchor included",
+      "photo": "",
+      "gallery": [],
       "tag": "",
       "in_stock": true,
       "description": "Five sturdy shelves that take a full load of books.",
-      "photo": "",
-      "gallery": [],
-      "size": "W 90 × D 35 × H 190 cm",
-      "build": "Adjustable shelves",
-      "detail": "Wall anchor included",
       "drawing": "shelf",
+      "category": "Living"
+    },
+    {
+      "size": "W 130 × D 60 × H 75 cm",
       "finishes": [
-        {
-          "name": "Natural oak",
-          "colour": "#c08a55",
-          "photo": ""
-        },
         {
           "name": "Walnut",
           "colour": "#6b4226",
+          "photo": ""
+        },
+        {
+          "name": "Natural oak",
+          "colour": "#c08a55",
           "photo": ""
         },
         {
@@ -256,30 +276,30 @@
           "colour": "#2e2420",
           "photo": ""
         }
-      ]
-    },
-    {
-      "name": "Kazi writing desk",
-      "category": "Office",
+      ],
       "price": 1150000,
+      "name": "Kazi writing desk",
+      "build": "3 drawers on runners",
+      "detail": "Rear cable slot",
+      "photo": "",
+      "gallery": [],
       "tag": "",
       "in_stock": true,
       "description": "A clean desk with three drawers and a cable slot.",
-      "photo": "",
-      "gallery": [],
-      "size": "W 130 × D 60 × H 75 cm",
-      "build": "3 drawers on runners",
-      "detail": "Rear cable slot",
       "drawing": "desk",
+      "category": "Office"
+    },
+    {
+      "size": "Ø 45 × H 50 cm",
       "finishes": [
-        {
-          "name": "Walnut",
-          "colour": "#6b4226",
-          "photo": ""
-        },
         {
           "name": "Natural oak",
           "colour": "#c08a55",
+          "photo": ""
+        },
+        {
+          "name": "Walnut",
+          "colour": "#6b4226",
           "photo": ""
         },
         {
@@ -287,38 +307,18 @@
           "colour": "#2e2420",
           "photo": ""
         }
-      ]
-    },
-    {
-      "name": "Duara side table",
-      "category": "Living",
+      ],
       "price": 430000,
+      "name": "Duara side table",
+      "build": "Solid turned legs",
+      "detail": "Holds up to 100 kg",
+      "photo": "",
+      "gallery": [],
       "tag": "",
       "in_stock": true,
       "description": "A round side table that doubles as a stool.",
-      "photo": "",
-      "gallery": [],
-      "size": "Ø 45 × H 50 cm",
-      "build": "Solid turned legs",
-      "detail": "Holds up to 100 kg",
       "drawing": "side",
-      "finishes": [
-        {
-          "name": "Natural oak",
-          "colour": "#c08a55",
-          "photo": ""
-        },
-        {
-          "name": "Walnut",
-          "colour": "#6b4226",
-          "photo": ""
-        },
-        {
-          "name": "Ebony",
-          "colour": "#2e2420",
-          "photo": ""
-        }
-      ]
+      "category": "Living"
     }
   ]
 }
