@@ -73,33 +73,23 @@
       "category": "Living"
     },
     {
-      "size": "Table L 180 × W 90 × H 76 cm",
+      "size": "",
       "finishes": [
         {
-          "name": "Walnut",
-          "colour": "#6b4226",
-          "photo": ""
-        },
-        {
-          "name": "Natural oak",
-          "colour": "#c08a55",
-          "photo": ""
-        },
-        {
-          "name": "Ebony",
-          "colour": "#2e2420",
+          "name": "Variety (Your Choice)",
+          "colour": "",
           "photo": ""
         }
       ],
-      "price": 4350000,
-      "name": "Jamaa dining set for six",
-      "build": "6 chairs, seat H 46 cm",
-      "detail": "Seats 6, or 8 at a squeeze",
-      "photo": "",
+      "price": 3500000,
+      "name": "Six-Seater Dining Set",
+      "build": "",
+      "detail": "Seats 6",
+      "photo": "/images/uploads/dinning1.jpeg",
       "gallery": [],
-      "tag": "Family pick",
+      "tag": "",
       "in_stock": true,
-      "description": "A long table and six chairs for family meals and guests.",
+      "description": "",
       "drawing": "dining",
       "category": "Dining"
     },
@@ -108,16 +98,6 @@
       "finishes": [
         {
           "name": "A variety (your choice)",
-          "colour": "",
-          "photo": ""
-        },
-        {
-          "name": "",
-          "colour": "",
-          "photo": ""
-        },
-        {
-          "name": "",
           "colour": "",
           "photo": ""
         }
@@ -200,17 +180,7 @@
       "size": "W 5 × L 6 ft",
       "finishes": [
         {
-          "name": "a variety (you choose)",
-          "colour": "",
-          "photo": ""
-        },
-        {
-          "name": "",
-          "colour": "",
-          "photo": ""
-        },
-        {
-          "name": "",
+          "name": "A variety (you choose)",
           "colour": "",
           "photo": ""
         }
