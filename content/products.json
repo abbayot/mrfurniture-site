@@ -104,33 +104,33 @@
       "category": "Dining"
     },
     {
-      "size": "Fits 160 × 200 cm mattress",
+      "size": "W 5 x L6 ft",
       "finishes": [
         {
-          "name": "Walnut",
-          "colour": "#6b4226",
+          "name": "A variety (your choice)",
+          "colour": "",
           "photo": ""
         },
         {
-          "name": "Natural oak",
-          "colour": "#c08a55",
+          "name": "",
+          "colour": "",
           "photo": ""
         },
         {
-          "name": "Ebony",
-          "colour": "#2e2420",
+          "name": "",
+          "colour": "",
           "photo": ""
         }
       ],
       "price": 3000000,
       "name": "Curved bed",
-      "build": "Padded linen headboard",
-      "detail": "Under-bed clearance 18 cm",
+      "build": "",
+      "detail": "",
       "photo": "/images/uploads/curved_bed.jpeg",
       "gallery": [],
-      "tag": "New",
+      "tag": "",
       "in_stock": true,
-      "description": "A padded headboard on a low, solid frame with slatted base.",
+      "description": "",
       "drawing": "bed",
       "category": "Bedroom"
     },
@@ -197,34 +197,36 @@
       "category": "Dining"
     },
     {
-      "size": "W 120 × D 58 × H 200 cm",
+      "size": "W 5 × L 6 ft",
       "finishes": [
         {
-          "name": "Natural oak",
-          "colour": "#c08a55",
+          "name": "a variety (you choose)",
+          "colour": "",
           "photo": ""
         },
         {
-          "name": "Walnut",
-          "colour": "#6b4226",
+          "name": "",
+          "colour": "",
           "photo": ""
         },
         {
-          "name": "Ebony",
-          "colour": "#2e2420",
+          "name": "",
+          "colour": "",
           "photo": ""
         }
       ],
       "price": 2000000,
       "name": "5 x 6 Block Board Bed",
-      "build": "Soft-close hinges",
-      "detail": "Brass handles",
-      "photo": "/images/uploads/whatsapp-image-2026-12-04-at-7.36.37-pm-2-.jpeg",
-      "gallery": [],
+      "build": "timber and block boards",
+      "detail": "",
+      "photo": "/images/uploads/block_board-bed-5x6-_coffee.jpeg",
+      "gallery": [
+        "/images/uploads/block_board-bed-5x6-_white.jpeg"
+      ],
       "tag": "",
       "in_stock": true,
-      "description": "Hanging rail, four shelves and a drawer behind two doors.",
-      "drawing": "ward",
+      "description": "Block Board Bed (5x6, Painted White)",
+      "drawing": "bed",
       "category": "Bedroom"
     },
     {
