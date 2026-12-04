@@ -104,7 +104,7 @@
       "category": "Dining"
     },
     {
-      "size": "W 5 x L6 ft",
+      "size": "W 4 x L6 ft",
       "finishes": [
         {
           "name": "A variety (your choice)",
@@ -123,7 +123,7 @@
         }
       ],
       "price": 3000000,
-      "name": "Curved bed",
+      "name": "Curved bed (4x6)",
       "build": "",
       "detail": "",
       "photo": "/images/uploads/curved_bed.jpeg",
@@ -216,7 +216,7 @@
         }
       ],
       "price": 2000000,
-      "name": "5 x 6 Block Board Bed",
+      "name": "Block Board Bed (5x6)",
       "build": "timber and block boards",
       "detail": "",
       "photo": "/images/uploads/block_board-bed-5x6-_coffee.jpeg",
