@@ -2,7 +2,7 @@
 # STEP: replace YOUR-GITHUB-USERNAME below with your GitHub username.
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/mrfurniture-site
+  repo: abbayot/mrfurniture-site
   branch: main
 
 # Lets you test the admin on your own computer (see README, "Test on your computer").
