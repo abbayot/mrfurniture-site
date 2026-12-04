@@ -289,6 +289,14 @@
       "price": 0,
       "photo": "/images/uploads/dinning3.jpeg",
       "description": "The dining table sits up to 8 people"
+    },
+    {
+      "in_stock": true,
+      "category": "Kitchen",
+      "name": "Kitchen Cabinet",
+      "photo": "/images/uploads/kitchen_cabinet1.jpeg",
+      "description": "Kitchen cabinet already installed in a kitchen",
+      "price": 2000000
     }
   ]
 }
