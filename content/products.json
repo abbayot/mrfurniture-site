@@ -89,7 +89,7 @@
       "gallery": [],
       "tag": "",
       "in_stock": true,
-      "description": "",
+      "description": "Six-seater dining is available in a variety of finishes. You choose the finish you prefer",
       "drawing": "dining",
       "category": "Dining"
     },
@@ -110,7 +110,7 @@
       "gallery": [],
       "tag": "",
       "in_stock": true,
-      "description": "",
+      "description": "The bed is available in a variety of finishes",
       "drawing": "bed",
       "category": "Bedroom"
     },
@@ -146,33 +146,23 @@
       "category": "Living"
     },
     {
-      "size": "W 46 × D 50 × H 84 cm",
+      "size": "",
       "finishes": [
         {
-          "name": "Natural oak",
-          "colour": "#c08a55",
-          "photo": ""
-        },
-        {
-          "name": "Walnut",
-          "colour": "#6b4226",
-          "photo": ""
-        },
-        {
-          "name": "Ebony",
-          "colour": "#2e2420",
+          "name": "Variety of finishes are available",
+          "colour": "",
           "photo": ""
         }
       ],
       "price": 320000,
-      "name": "Pembe dining chair",
-      "build": "Seat H 46 cm",
-      "detail": "Stackable up to 4",
-      "photo": "",
+      "name": "Six-Seater Dining",
+      "build": "Seats Six People",
+      "detail": "",
+      "photo": "/images/uploads/dinning2.jpeg",
       "gallery": [],
       "tag": "",
       "in_stock": true,
-      "description": "A light, strong chair with a curved back. Sold singly.",
+      "description": "Six-seater dining is available in a variety of finishes. You choose the finish you prefer",
       "drawing": "chair",
       "category": "Dining"
     },
