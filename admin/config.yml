@@ -1,0 +1,102 @@
+# Admin page settings (Decap CMS).
+# STEP: replace YOUR-GITHUB-USERNAME below with your GitHub username.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/mrfurniture-site
+  branch: main
+
+# Lets you test the admin on your own computer (see README, "Test on your computer").
+# It only takes effect at http://localhost, so it is safe to leave on.
+local_backend: true
+
+# Where uploaded photos are saved, and the web address they get
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: shop
+    label: My shop
+    editor:
+      preview: false
+    files:
+      - name: products
+        label: Products
+        file: content/products.json
+        fields:
+          - name: products
+            label: Products
+            label_singular: product
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}} ({{fields.category}}) {{fields.price}}"
+            hint: "Drag products to change their order in the shop. Click Publish once when you have finished all your changes."
+            fields:
+              - {name: name, label: Product name, widget: string}
+              - name: category
+                label: Category
+                widget: select
+                options: [Living, Dining, Bedroom, Office, Outdoor, Kids, Decor]
+              - {name: price, label: Price (numbers only), widget: number, value_type: int, min: 0}
+              - {name: photo, label: Main photo, widget: image, required: false, hint: "Landscape photos look best. Keep each photo under 500 KB."}
+              - name: gallery
+                label: More photos
+                label_singular: photo
+                widget: list
+                required: false
+                field: {name: image, label: Photo, widget: image}
+              - {name: description, label: Short description, widget: text}
+              - {name: size, label: "Size (e.g. W 220 × D 92 × H 84 cm)", widget: string, required: false}
+              - {name: build, label: "Materials (e.g. Mvule hardwood frame)", widget: string, required: false}
+              - {name: detail, label: Extra detail, widget: string, required: false}
+              - {name: tag, label: "Badge (e.g. New, Bestseller)", widget: string, required: false}
+              - {name: in_stock, label: Available to order, widget: boolean, default: true}
+              - name: finishes
+                label: Finishes / fabrics
+                label_singular: finish
+                widget: list
+                required: false
+                summary: "{{fields.name}}"
+                fields:
+                  - {name: name, label: "Finish name (e.g. Walnut, Grey linen)", widget: string}
+                  - {name: colour, label: "Swatch colour (e.g. #6b4226)", widget: string, required: false, hint: "A colour code for the little dot. Leave empty for grey."}
+                  - {name: photo, label: Photo in this finish, widget: image, required: false}
+              - name: drawing
+                label: Drawing to show when there is no photo
+                widget: select
+                required: false
+                options:
+                  - {label: Sofa, value: sofa}
+                  - {label: Armchair, value: arm}
+                  - {label: Dining set, value: dining}
+                  - {label: Chair, value: chair}
+                  - {label: Bed, value: bed}
+                  - {label: Wardrobe, value: ward}
+                  - {label: Coffee table, value: coffee}
+                  - {label: Side table, value: side}
+                  - {label: Bookshelf, value: shelf}
+                  - {label: Desk, value: desk}
+
+      - name: settings
+        label: Shop details
+        file: content/settings.json
+        fields:
+          - {name: shop_name, label: Shop name, widget: string}
+          - {name: headline, label: Big headline on the home page, widget: string}
+          - {name: intro, label: Intro text under the headline, widget: text}
+          - {name: hero_photo, label: Big home page photo (optional), widget: image, required: false, hint: "Leave empty to show the illustrated living room."}
+          - {name: currency, label: "Currency sign (e.g. $, UGX , KSh )", widget: string}
+          - {name: whatsapp, label: "WhatsApp number for orders, with country code (e.g. 256700123456)", widget: string}
+          - {name: phone, label: Phone number shown on the site, widget: string}
+          - {name: email, label: Email, widget: string, required: false}
+          - {name: address, label: Showroom address, widget: string}
+          - name: hours
+            label: Opening hours
+            widget: list
+            summary: "{{fields.days}}: {{fields.time}}"
+            fields:
+              - {name: days, label: Days, widget: string}
+              - {name: time, label: Hours, widget: string}
+          - {name: delivery_fee, label: Delivery fee, widget: number, value_type: int, min: 0}
+          - {name: free_delivery_over, label: Free delivery for orders over, widget: number, value_type: int, min: 0}
+          - {name: make_time, label: "Making time (e.g. 2–4 weeks)", widget: string}
+          - {name: guarantee, label: "Guarantee (e.g. 5-year frame guarantee)", widget: string}

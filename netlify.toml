@@ -1,0 +1,11 @@
+# Hosting settings for Netlify. No build step: the site is served as-is.
+[build]
+  publish = "."
+  # Save free-plan credits: skip publishing when only new photos were uploaded.
+  # Photos go live together with the next product change you publish.
+  ignore = "if [ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ]; then exit 1; fi; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)images/uploads'"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

@@ -1,0 +1,29 @@
+{
+  "shop_name": "MRfurniture",
+  "headline": "Solid-wood furniture, made to order and delivered to your door",
+  "intro": "Sofas, beds, dining sets and office pieces built by our own workshop. Pick your wood and fabric, order online, and pay on delivery.",
+  "hero_photo": "",
+  "currency": "UGX ",
+  "whatsapp": "256752864428",
+  "phone": "+256 752 864428",
+  "email": "jrmongek3@gmail.com",
+  "address": "Naluvule, Kabulengwa Road",
+  "hours": [
+    {
+      "days": "Mon–Fri",
+      "time": "9:00–18:00"
+    },
+    {
+      "days": "Saturday",
+      "time": "10:00–16:00"
+    },
+    {
+      "days": "Sunday",
+      "time": "Closed"
+    }
+  ],
+  "delivery_fee": 90000,
+  "free_delivery_over": 1800000,
+  "make_time": "2–4 weeks",
+  "guarantee": "5-year frame guarantee"
+}

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRfurniture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, confident shop window for a furniture maker
+   IDEA a showroom catalogue: each piece drawn like a maker's plate, wood tones throughout
+   PICTURE an illustrated living-room scene in the hero; every product drawn in its chosen finish
+   COLOUR white ground, walnut #3a2417 bands, ochre #d99a21 accent, oak #b9814f support
+   TYPE Young Serif display + Figtree text
+   LAYOUT laptop: title and actions over a full-width scene band; phone: title, scene, buttons, then catalogue */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a120d);--ink:light-dark(#22160f,#f3e9df);--soft:light-dark(#6e5a4b,#c4b2a2);--wal:light-dark(#3a2417,#2a1a11);--oak:#b9814f;--och:#d99a21;--panel:light-dark(#f7f1ea,#251a13);--line:light-dark(#e6dacd,#3d2c21);--wall:light-dark(#efe3d3,#2b1f17);--floor:light-dark(#d8bf9f,#3a2a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:20px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+button,input,select,textarea{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.main{background:var(--och);border-color:var(--och);color:#22160f}
+.btn:hover{filter:brightness(1.06)}.btn:focus-visible,.chip:focus-visible,.card button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--och);outline-offset:2px}
+nav{position:sticky;top:0;z-index:20;background:var(--wal);color:#f6ece1;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-family:"Young Serif",serif;font-size:22px;text-decoration:none;margin-right:auto}
+.logo span{color:var(--och)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.9}nav .links a:hover{opacity:1;text-decoration:underline}
+.cartbtn{background:var(--och);color:#22160f;border:0}
+.count{background:#22160f;color:#fff;border-radius:999px;padding:0 7px;font-size:13px;min-width:22px}
+.hero{background:var(--wal);color:#f6ece1;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:24px}
+.hero p{margin:12px 0 0;color:#e2d3c4;max-width:56ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.scene,.herophoto{display:block;width:100%;height:clamp(240px,34vw,420px);border-radius:18px 18px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.facts div{background:var(--panel);padding:18px max(2vw,16px)}
+.facts b{display:block;font-size:17px}.facts span{color:var(--soft);font-size:15px}
+.shophead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--wal);border-color:var(--wal);color:#f6ece1}
+input,select,textarea{min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#q{width:min(260px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .pic{background:var(--panel);aspect-ratio:10/7;display:block;width:100%;border:0;padding:0;cursor:pointer}
+.card .pic svg,.card .pic img{width:100%;height:100%;display:block;object-fit:cover}
+.herophoto{object-fit:cover}
+.soldout{opacity:.6}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs button{width:56px;height:56px;padding:0;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:var(--panel)}.thumbs img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.price{font-weight:700;white-space:nowrap}
+.muted{color:var(--soft);font-size:15px}
+.dots{display:flex;gap:6px;margin-top:2px}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid var(--line)}
+.card .add{margin-top:auto}
+.tag{font-size:13px;background:var(--och);color:#22160f;border-radius:999px;padding:1px 9px;font-weight:600;white-space:nowrap}
+.empty{padding:40px;text-align:center;border:1.5px dashed var(--line);border-radius:16px;color:var(--soft)}
+.craft{background:var(--panel)}
+.craft .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16em,100%),1fr));gap:28px}
+.craft svg{width:64px;height:64px;display:block;margin-bottom:10px}
+.craft p{margin:6px 0 0;color:var(--soft)}
+.visit{background:var(--wal);color:#f6ece1}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.visit p,.visit li{color:#e2d3c4}.visit ul{padding-left:18px;margin:12px 0 0}
+.hours{display:grid;grid-template-columns:max-content max-content;gap:4px 24px;margin-top:12px}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.shade{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:30;display:none}
+.shade.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--bg);z-index:31;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-2px 0 0 var(--line)}
+.drawer.on{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dbody{overflow-y:auto;padding:16px 20px;flex:1}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line svg,.line img{object-fit:cover;width:72px;height:50px;background:var(--panel);border-radius:8px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px;margin:14px 0}
+.tot b{white-space:nowrap}
+form{display:grid;gap:10px}
+label{font-weight:600;font-size:15px;display:grid;gap:4px}
+.order{background:var(--panel);border-radius:12px;padding:12px;white-space:pre-wrap;font-size:14px;margin:12px 0}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:20px}
+dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 24px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+.pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.pd .pic{background:var(--panel);display:flex;align-items:center}
+.pd .pic svg,.pd .pic img{width:100%;height:auto;display:block}
+.pd .info{padding:22px;display:grid;gap:10px;align-content:start}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);outline:1.5px solid var(--line);cursor:pointer}
+.sw[aria-pressed=true]{outline:3px solid var(--och)}
+.spec{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:15px}
+.spec dt{color:var(--soft)}.spec dd{margin:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--wal);color:#fff;padding:12px 18px;border-radius:999px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:760px){.hero .top,.visit .wrap,.pd{grid-template-columns:minmax(0,1fr)}.hero .acts{justify-content:flex-start}}
+@media(max-width:600px){nav .links{display:none}}
+@media(prefers-reduced-motion:reduce){.drawer,.toast{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" id="logo">MRfurniture</a>
+  <div class="links"><a href="#shop">Shop</a><a href="#craft">How we make it</a><a href="#visit">Visit &amp; delivery</a></div>
+  <button class="btn cartbtn" id="openCart" aria-label="Open cart">Cart <span class="count" id="count">0</span></button>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div><h1 id="headline"></h1><p id="intro"></p></div>
+    <div class="acts"><a class="btn main" href="#shop">Shop the collection</a><a class="btn" href="#visit">Visit the showroom</a></div>
+  </div>
+  <div id="heroPic"></div>
+</div></header>
+
+<div class="facts" id="facts"></div>
+
+<main>
+<section class="band" id="shop"><div class="wrap">
+  <div class="shophead">
+    <h2>The collection</h2>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search sofas, beds…" aria-label="Search products">
+      <select id="sort" aria-label="Sort products"><option value="pop">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"><div class="empty">Loading the collection…</div></div>
+</div></section>
+
+<section class="band craft" id="craft"><div class="wrap">
+  <div><h2>How we make it</h2><p>Every piece starts as rough timber in our workshop and leaves as finished furniture, checked by the person who built it.</p></div>
+  <div><svg viewBox="0 0 64 64"><rect x="6" y="22" width="52" height="20" rx="3" fill="#b9814f"/><path d="M6 28h52M6 35h52" stroke="#8a5a33" stroke-width="2"/><circle cx="18" cy="31" r="3" fill="none" stroke="#8a5a33" stroke-width="2"/></svg><h3>Seasoned hardwood</h3><p>Kiln-dried timber that won't warp or crack in heat and humidity.</p></div>
+  <div><svg viewBox="0 0 64 64"><path d="M14 50 44 20l6 6-30 30z" fill="#d99a21"/><path d="M44 20l6-6 6 6-6 6z" fill="#3a2417"/></svg><h3>Joined, not stapled</h3><p>Mortise-and-tenon and dovetail joints that hold for decades.</p></div>
+  <div><svg viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="36" rx="6" fill="#7d8a6a"/><path d="M10 26h44M10 38h44M24 14v36M40 14v36" stroke="#5f6b50" stroke-width="2"/></svg><h3>Your fabric, your finish</h3><p>Choose wood stain and upholstery for each piece at no extra cost.</p></div>
+</div></section>
+
+<section class="band visit" id="visit"><div class="wrap">
+  <div>
+    <h2>Visit the showroom</h2>
+    <p>Sit on the sofas, feel the fabrics and talk to the makers.</p>
+    <p id="contact"></p>
+    <div class="hours" id="hours"></div>
+  </div>
+  <div>
+    <h2>Delivery &amp; payment</h2>
+    <ul id="delivery"></ul>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span id="fname1"></span><span id="fcontact"></span></div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="dhead"><h3>Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<dialog id="dlg"><div class="pd">
+  <div class="pic" id="dpic"></div>
+  <div class="info">
+    <div style="display:flex;justify-content:space-between;gap:10px"><h3 id="dname"></h3><button class="x" id="dclose" aria-label="Close">×</button></div>
+    <div class="price" id="dprice" style="font-size:20px"></div>
+    <p class="muted" id="ddesc" style="margin:0"></p>
+    <div class="thumbs" id="dthumbs"></div>
+    <div id="dfinwrap"><b style="font-size:15px">Finish: <span id="dfin"></span></b><div class="swatches" id="dsw" style="margin-top:6px"></div></div>
+    <dl class="spec" id="dspec"></dl>
+    <button class="btn main" id="dadd">Add to cart</button>
+  </div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="application/json" id="fallbackProducts">{"products": [{"name": "Kito three-seater sofa", "category": "Living", "price": 3300000, "tag": "Bestseller", "in_stock": true, "description": "Deep seats, feather-wrapped cushions and a hardwood frame.", "photo": "", "gallery": [], "size": "W 220 × D 92 × H 84 cm", "build": "Mvule hardwood frame", "detail": "Removable, washable covers", "drawing": "sofa", "finishes": [{"name": "Sage linen", "colour": "#7d8a6a", "photo": ""}, {"name": "Sand linen", "colour": "#cdb38f", "photo": ""}, {"name": "Ink velvet", "colour": "#2f3a55", "photo": ""}, {"name": "Terracotta velvet", "colour": "#a8553a", "photo": ""}]}, {"name": "Lulu armchair", "category": "Living", "price": 1250000, "tag": "", "in_stock": true, "description": "A compact reading chair with a high back and solid arms.", "photo": "", "gallery": [], "size": "W 82 × D 84 × H 90 cm", "build": "Beech frame, pocket springs", "detail": "Fits beside any sofa", "drawing": "arm", "finishes": [{"name": "Terracotta velvet", "colour": "#a8553a", "photo": ""}, {"name": "Ivory boucle", "colour": "#e9dfcf", "photo": ""}, {"name": "Sage linen", "colour": "#7d8a6a", "photo": ""}, {"name": "Ink velvet", "colour": "#2f3a55", "photo": ""}]}, {"name": "Jamaa dining set for six", "category": "Dining", "price": 4350000, "tag": "Family pick", "in_stock": true, "description": "A long table and six chairs for family meals and guests.", "photo": "", "gallery": [], "size": "Table L 180 × W 90 × H 76 cm", "build": "6 chairs, seat H 46 cm", "detail": "Seats 6, or 8 at a squeeze", "drawing": "dining", "finishes": [{"name": "Walnut", "colour": "#6b4226", "photo": ""}, {"name": "Natural oak", "colour": "#c08a55", "photo": ""}, {"name": "Ebony", "colour": "#2e2420", "photo": ""}]}, {"name": "Usiku queen bed", "category": "Bedroom", "price": 2750000, "tag": "New", "in_stock": true, "description": "A padded headboard on a low, solid frame with slatted base.", "photo": "", "gallery": [], "size": "Fits 160 × 200 cm mattress", "build": "Padded linen headboard", "detail": "Under-bed clearance 18 cm", "drawing": "bed", "finishes": [{"name": "Walnut", "colour": "#6b4226", "photo": ""}, {"name": "Natural oak", "colour": "#c08a55", "photo": ""}, {"name": "Ebony", "colour": "#2e2420", "photo": ""}]}, {"name": "Ova coffee table", "category": "Living", "price": 850000, "tag": "", "in_stock": true, "description": "An oval top on splayed legs, with a lower shelf for books.", "photo": "", "gallery": [], "size": "W 120 × D 65 × H 42 cm", "build": "Solid hardwood, oiled", "detail": "Lower storage shelf", "drawing": "coffee", "finishes": [{"name": "Walnut", "colour": "#6b4226", "photo": ""}, {"name": "Natural oak", "colour": "#c08a55", "photo": ""}, {"name": "Ebony", "colour": "#2e2420", "photo": ""}]}, {"name": "Pembe dining chair", "category": "Dining", "price": 320000, "tag": "", "in_stock": true, "description": "A light, strong chair with a curved back. Sold singly.", "photo": "", "gallery": [], "size": "W 46 × D 50 × H 84 cm", "build": "Seat H 46 cm", "detail": "Stackable up to 4", "drawing": "chair", "finishes": [{"name": "Natural oak", "colour": "#c08a55", "photo": ""}, {"name": "Walnut", "colour": "#6b4226", "photo": ""}, {"name": "Ebony", "colour": "#2e2420", "photo": ""}]}, {"name": "Kabati two-door wardrobe", "category": "Bedroom", "price": 2400000, "tag": "", "in_stock": true, "description": "Hanging rail, four shelves and a drawer behind two doors.", "photo": "", "gallery": [], "size": "W 120 × D 58 × H 200 cm", "build": "Soft-close hinges", "detail": "Brass handles", "drawing": "ward", "finishes": [{"name": "Natural oak", "colour": "#c08a55", "photo": ""}, {"name": "Walnut", "colour": "#6b4226", "photo": ""}, {"name": "Ebony", "colour": "#2e2420", "photo": ""}]}, {"name": "Stack bookshelf", "category": "Living", "price": 1000000, "tag": "", "in_stock": true, "description": "Five sturdy shelves that take a full load of books.", "photo": "", "gallery": [], "size": "W 90 × D 35 × H 190 cm", "build": "Adjustable shelves", "detail": "Wall anchor included", "drawing": "shelf", "finishes": [{"name": "Natural oak", "colour": "#c08a55", "photo": ""}, {"name": "Walnut", "colour": "#6b4226", "photo": ""}, {"name": "Ebony", "colour": "#2e2420", "photo": ""}]}, {"name": "Kazi writing desk", "category": "Office", "price": 1150000, "tag": "", "in_stock": true, "description": "A clean desk with three drawers and a cable slot.", "photo": "", "gallery": [], "size": "W 130 × D 60 × H 75 cm", "build": "3 drawers on runners", "detail": "Rear cable slot", "drawing": "desk", "finishes": [{"name": "Walnut", "colour": "#6b4226", "photo": ""}, {"name": "Natural oak", "colour": "#c08a55", "photo": ""}, {"name": "Ebony", "colour": "#2e2420", "photo": ""}]}, {"name": "Duara side table", "category": "Living", "price": 430000, "tag": "", "in_stock": true, "description": "A round side table that doubles as a stool.", "photo": "", "gallery": [], "size": "Ø 45 × H 50 cm", "build": "Solid turned legs", "detail": "Holds up to 100 kg", "drawing": "side", "finishes": [{"name": "Natural oak", "colour": "#c08a55", "photo": ""}, {"name": "Walnut", "colour": "#6b4226", "photo": ""}, {"name": "Ebony", "colour": "#2e2420", "photo": ""}]}]}</script>
+<script type="application/json" id="fallbackSettings">{"shop_name": "MRfurniture", "headline": "Solid-wood furniture, made to order and delivered to your door", "intro": "Sofas, beds, dining sets and office pieces built by our own workshop. Pick your wood and fabric, order online, and pay on delivery.", "hero_photo": "", "currency": "UGX ", "whatsapp": "256752864428", "phone": "+256 752 864428", "email": "jrmongek3@gmail.com", "address": "Plot 14, Market Street", "hours": [{"days": "Mon–Fri", "time": "9:00–18:00"}, {"days": "Saturday", "time": "10:00–16:00"}, {"days": "Sunday", "time": "Closed"}], "delivery_fee": 90000, "free_delivery_over": 1800000, "make_time": "2–4 weeks", "guarantee": "5-year frame guarantee"}</script>
+<script>
+{
+/* All shop content comes from content/products.json and content/settings.json,
+   which you edit at /admin. The copies above are only used if those files can't load. */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = {}, P = [], cat = 'All', sel = null, selF = 0, selImg = '', cart = [];
+const money = v => (S.currency || '$') + Number(v || 0).toLocaleString('en-US');
+const shade = (hex, k) => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if(!m) return '#6b4226'; const n = parseInt(m[1],16); const ch = x => Math.max(0,Math.min(255,Math.round(x*k))); return '#' + [n>>16,(n>>8)&255,n&255].map(v=>ch(v).toString(16).padStart(2,'0')).join(''); };
+const imgSrc = p => p ? (/^(https?:|\/)/.test(p) ? p : '/' + p) : '';
+
+function art(t, col){
+  const c = /^#[0-9a-f]{6}$/i.test(col||'') ? col : '#b9814f', d = shade(c,.72), l = shade(c,1.18), wd = ['sofa','arm'].includes(t) ? '#4a2e1c' : d;
+  const sh = '<ellipse cx="100" cy="122" rx="78" ry="7" fill="#000" opacity=".12"/>';
+  const legs = (xs, y, h, k) => xs.map(x => `<rect x="${x}" y="${y}" width="5" height="${h}" rx="1.5" fill="${k}"/>`).join('');
+  const g = {
+   sofa:`${sh}${legs([34,161],108,14,wd)}<rect x="30" y="52" width="140" height="40" rx="10" fill="${d}"/><rect x="24" y="70" width="152" height="40" rx="9" fill="${c}"/><rect x="40" y="62" width="58" height="22" rx="7" fill="${l}"/><rect x="102" y="62" width="58" height="22" rx="7" fill="${l}"/><rect x="18" y="64" width="22" height="46" rx="9" fill="${d}"/><rect x="160" y="64" width="22" height="46" rx="9" fill="${d}"/>`,
+   arm:`${sh}${legs([62,133],106,16,wd)}<rect x="62" y="30" width="76" height="62" rx="14" fill="${d}"/><rect x="56" y="76" width="88" height="32" rx="9" fill="${c}"/><rect x="70" y="68" width="60" height="18" rx="7" fill="${l}"/><rect x="48" y="62" width="18" height="46" rx="8" fill="${d}"/><rect x="134" y="62" width="18" height="46" rx="8" fill="${d}"/>`,
+   coffee:`${sh}<path d="M50 80 40 118M150 80l10 38M70 82l-4 36M130 82l4 36" stroke="${d}" stroke-width="5" stroke-linecap="round"/><rect x="52" y="100" width="96" height="5" rx="2" fill="${d}"/><ellipse cx="100" cy="78" rx="66" ry="12" fill="${d}"/><ellipse cx="100" cy="74" rx="66" ry="12" fill="${c}"/><ellipse cx="88" cy="71" rx="30" ry="4" fill="${l}" opacity=".5"/>`,
+   shelf:`${sh}<rect x="58" y="10" width="84" height="112" rx="3" fill="${d}"/><rect x="63" y="14" width="74" height="104" fill="${shade(c,.5)}"/>${[34,56,78,100].map(y=>`<rect x="63" y="${y}" width="74" height="4" fill="${c}"/>`).join('')}${[[66,20,8,'#a8553a',34],[75,22,6,'#2f3a55',34],[82,18,9,'#d99a21',34],[100,42,7,'#7d8a6a',56],[108,40,10,'#e9dfcf',56],[70,62,12,'#2f3a55',78],[84,64,6,'#a8553a',78],[112,84,9,'#d99a21',100],[122,86,7,'#7d8a6a',100]].map(([x,y,w,k,b])=>`<rect x="${x}" y="${y}" width="${w}" height="${b-y}" fill="${k}"/>`).join('')}`,
+   dining:`${sh}${[44,140].map(x=>`<rect x="${x}" y="40" width="18" height="40" rx="3" fill="${d}"/>${legs([x+1,x+12],88,30,d)}<rect x="${x-3}" y="82" width="24" height="7" rx="2" fill="${c}"/>`).join('')}<rect x="38" y="62" width="124" height="8" rx="2" fill="${c}"/><rect x="38" y="70" width="124" height="3" fill="${d}"/>${legs([50,145],70,50,d)}`,
+   chair:`${sh}<path d="M76 30h48v8H76z" fill="${c}"/><path d="M80 38v34M120 38v34M100 38v34" stroke="${d}" stroke-width="5"/><rect x="72" y="70" width="56" height="9" rx="3" fill="${c}"/>${legs([76,119],79,40,d)}`,
+   bed:`${sh}<rect x="22" y="34" width="44" height="80" rx="10" fill="#cdb38f"/><rect x="22" y="30" width="44" height="10" rx="5" fill="${c}"/><rect x="58" y="72" width="124" height="30" rx="5" fill="${c}"/><rect x="62" y="60" width="116" height="16" rx="6" fill="#f4ede3"/><rect x="90" y="60" width="88" height="22" rx="7" fill="#7d8a6a"/><rect x="66" y="52" width="30" height="12" rx="6" fill="#fff"/>${legs([62,173],102,16,d)}`,
+   ward:`${sh}<rect x="56" y="12" width="88" height="104" rx="3" fill="${c}"/><rect x="60" y="16" width="39" height="94" rx="2" fill="${l}" opacity=".35"/><rect x="101" y="16" width="39" height="94" rx="2" fill="${l}" opacity=".35"/><path d="M100 14v98" stroke="${d}" stroke-width="2"/><rect x="93" y="56" width="3" height="14" rx="1.5" fill="#d99a21"/><rect x="104" y="56" width="3" height="14" rx="1.5" fill="#d99a21"/>${legs([60,135],116,6,d)}`,
+   desk:`${sh}<rect x="30" y="56" width="140" height="8" rx="2" fill="${c}"/><rect x="118" y="64" width="44" height="52" fill="${d}"/>${[70,87,104].map(y=>`<rect x="122" y="${y-2}" width="36" height="14" rx="2" fill="${c}"/><rect x="136" y="${y+3}" width="8" height="3" rx="1.5" fill="#d99a21"/>`).join('')}${legs([36],64,56,d)}<rect x="60" y="40" width="26" height="16" rx="2" fill="#2f3a55"/><path d="M73 40v-8" stroke="#2f3a55" stroke-width="2"/>`,
+   side:`${sh}<path d="M80 78 72 118M120 78l8 40M100 80v38" stroke="${d}" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="74" rx="34" ry="9" fill="${d}"/><ellipse cx="100" cy="71" rx="34" ry="9" fill="${c}"/><path d="M95 66c-2-14 10-20 10-20s4 12-2 20" fill="#7d8a6a"/>`
+  }[t] || `${sh}<rect x="50" y="40" width="100" height="70" rx="8" fill="${c}"/>`;
+  return `<svg viewBox="0 0 200 140" aria-hidden="true">${g}</svg>`;
+}
+/* picture of a product in a given finish: finish photo, else product photo, else drawing */
+function pic(p, fi, override){
+  const f = (p.finishes || [])[fi] || {};
+  const src = override || f.photo || p.photo;
+  return src ? `<img src="${esc(imgSrc(src))}" alt="${esc(p.name)}${f.name ? ' in ' + esc(f.name) : ''}" loading="lazy">` : art(p.drawing, f.colour);
+}
+function scene(){
+  const strip = s => s.replace(/<\/?svg[^>]*>/g,'');
+  return `<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustrated living room"><defs><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c66a"/><stop offset="1" stop-color="#f3e2bd"/></linearGradient></defs>
+<rect width="1200" height="420" fill="var(--wall)"/><rect y="340" width="1200" height="80" fill="var(--floor)"/>
+<rect x="740" y="50" width="260" height="210" rx="6" fill="#8a5a33"/><rect x="752" y="62" width="236" height="186" fill="url(#win)"/><path d="M870 62v186M752 155h236" stroke="#8a5a33" stroke-width="8"/>
+<path d="M752 248 988 248 900 340 680 340z" fill="#f6c66a" opacity=".18"/>
+<ellipse cx="560" cy="378" rx="330" ry="26" fill="#a8553a" opacity=".85"/><ellipse cx="560" cy="378" rx="290" ry="18" fill="none" stroke="#d99a21" stroke-width="3" stroke-dasharray="10 8"/>
+<g transform="translate(250 120) scale(3.1 2.2)">${strip(art('sofa','#7d8a6a'))}</g>
+<g transform="translate(770 236) scale(1.25)">${strip(art('side','#c08a55'))}</g>
+<g transform="translate(160 70)"><rect x="-4" y="40" width="8" height="270" fill="#3a2417"/><path d="M-40 40h80L24-14h-48z" fill="#d99a21"/><ellipse cx="0" cy="312" rx="34" ry="8" fill="#3a2417"/></g>
+<g transform="translate(1060 190)"><path d="M-30 150h60l-8 60h-44z" fill="#b9814f"/>${[[-50,40,-20],[0,0,0],[45,30,20],[-35,90,-35],[35,85,30],[0,60,5]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="44" transform="rotate(${r} ${x} ${y})" fill="#5f7a4f"/>`).join('')}<path d="M0 150V20" stroke="#4b6340" stroke-width="5"/></g>
+<rect x="470" y="70" width="150" height="110" rx="4" fill="#3a2417"/><rect x="480" y="80" width="130" height="90" fill="#d99a21"/><circle cx="520" cy="115" r="18" fill="#a8553a"/><path d="M480 170 535 120 580 150 610 125V170z" fill="#5f7a4f"/></svg>`;
+}
+
+function renderShop(){
+  const n = esc(S.shop_name || 'Our shop');
+  document.title = S.shop_name || 'Furniture shop';
+  $('#logo').innerHTML = n; $('#fname1').textContent = '© ' + (S.shop_name || '');
+  $('#headline').textContent = S.headline || ''; $('#intro').textContent = S.intro || '';
+  $('#heroPic').innerHTML = S.hero_photo ? `<img class="herophoto" src="${esc(imgSrc(S.hero_photo))}" alt="${n} showroom">` : scene();
+  $('#facts').innerHTML = [['Pay on delivery','Cash, card or mobile money'],['Free delivery','On orders over ' + money(S.free_delivery_over)],[S.guarantee || 'Built to last','On every piece we build'],['Made in ' + (S.make_time || 'a few weeks'),'Each piece built to your order']].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+  $('#contact').innerHTML = [S.address, S.phone && 'Phone and WhatsApp: ' + S.phone, S.email].filter(Boolean).map(esc).join('<br>');
+  $('#hours').innerHTML = (S.hours || []).map(h => `<span>${esc(h.days)}</span><span>${esc(h.time)}</span>`).join('');
+  $('#delivery').innerHTML = [`Free delivery and assembly in the city on orders over ${money(S.free_delivery_over)}; ${money(S.delivery_fee)} below that.`,'Upcountry delivery quoted by distance before you confirm.','Pay on delivery by cash, card or mobile money. Custom sizes need a 30% deposit.',"Not right? Tell us within 7 days of delivery and we'll fix or replace it."].map(t=>`<li>${esc(t)}</li>`).join('');
+  $('#fcontact').textContent = [S.address, S.phone].filter(Boolean).join(' · ');
+  renderChips(); renderGrid(); renderCart();
+}
+function renderChips(){
+  const cats = ['All', ...new Set(P.map(p => p.category).filter(Boolean))];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}${c==='All'?'':' ('+P.filter(p=>p.category===c).length+')'}</button>`).join('');
+}
+function renderGrid(){
+  const q = $('#q').value.trim().toLowerCase(), so = $('#sort').value;
+  let list = P.filter(p => (cat==='All'||p.category===cat) && [p.name,p.category,p.description].join(' ').toLowerCase().includes(q));
+  list.sort((a,b) => so==='lo' ? a.price-b.price : so==='hi' ? b.price-a.price : a.i-b.i);
+  $('#grid').innerHTML = list.length ? list.map(p => `<article class="card${p.in_stock===false?' soldout':''}">
+    <button class="pic" data-open="${p.i}" aria-label="View ${esc(p.name)}">${pic(p,0)}</button>
+    <div class="body"><div class="row"><h3>${esc(p.name)}</h3>${p.in_stock===false?'<span class="tag">Sold out</span>':p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}</div>
+    <div class="row"><span class="muted">${esc(p.category)}</span><span class="price">${money(p.price)}</span></div>
+    <div class="dots">${(p.finishes||[]).map(f=>`<span class="dot" title="${esc(f.name)}" style="background:${esc(f.colour||'#ccc')}"></span>`).join('')}</div>
+    <div class="row add" style="margin-top:10px"><button class="btn" data-open="${p.i}">View</button>${p.in_stock===false?'':`<button class="btn main" data-add="${p.i}">Add</button>`}</div></div></article>`).join('')
+    : `<div class="empty">${P.length ? `No pieces match “${esc(q)}”. Try another word or category.` : 'No products yet. Add some at /admin.'}</div>`;
+}
+function openP(i){ sel = P[i]; selF = 0; selImg = ''; drawP(); $('#dlg').showModal(); }
+function drawP(){
+  const p = sel, fs = p.finishes || [], f = fs[selF] || {};
+  $('#dname').textContent = p.name; $('#dprice').textContent = money(p.price); $('#ddesc').textContent = p.description || '';
+  $('#dpic').innerHTML = pic(p, selF, selImg);
+  const imgs = [p.photo, ...(p.gallery || []).map(g => typeof g === 'string' ? g : g.image)].filter(Boolean);
+  $('#dthumbs').innerHTML = imgs.length > 1 ? imgs.map(s => `<button data-img="${esc(s)}" aria-label="Show photo"><img src="${esc(imgSrc(s))}" alt="" loading="lazy"></button>`).join('') : '';
+  $('#dfinwrap').hidden = !fs.length; $('#dfin').textContent = f.name || '';
+  $('#dsw').innerHTML = fs.map((x,k) => `<button class="sw" aria-pressed="${k===selF}" aria-label="${esc(x.name)}" data-f="${k}" style="background:${esc(x.colour||'#ccc')}"></button>`).join('');
+  $('#dspec').innerHTML = [['Size',p.size],['Build',p.build],['Detail',p.detail],['Made in',S.make_time]].filter(r=>r[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+  const b = $('#dadd'); b.disabled = p.in_stock===false; b.textContent = p.in_stock===false ? 'Sold out' : 'Add to cart';
+}
+const save = () => { try { localStorage.setItem('shop-cart', JSON.stringify(cart)); } catch(e) {} };
+const findP = name => P.find(p => p.name === name);
+function add(i, fi){
+  const p = P[i], fname = ((p.finishes||[])[fi||0] || {}).name || '';
+  const it = cart.find(x => x.n===p.name && x.f===fname);
+  it ? it.q++ : cart.push({n:p.name, f:fname, q:1});
+  save(); renderCart(); toast(`${p.name}${fname?' ('+fname+')':''} added to cart`);
+}
+let tt;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('on'), 2200); }
+const sub = () => cart.reduce((s,i) => s + (findP(i.n)?.price || 0) * i.q, 0);
+function orderText(o){
+  const s = sub(), del = s >= (S.free_delivery_over||0) ? 0 : (S.delivery_fee||0);
+  return `New order from the ${S.shop_name||''} website\n\n` + cart.map(i => `${i.q} × ${i.n}${i.f?' ('+i.f+')':''} - ${money(findP(i.n).price*i.q)}`).join('\n')
+    + `\n\nSubtotal: ${money(s)}\nDelivery: ${del ? money(del) : 'Free'}\nTotal: ${money(s+del)}\n\nName: ${o.name}\nPhone: ${o.phone}\nDelivery area: ${o.area}` + (o.notes ? `\nNotes: ${o.notes}` : '') + `\nPayment: on delivery`;
+}
+function renderCart(){
+  cart = cart.filter(i => findP(i.n));
+  $('#count').textContent = cart.reduce((s,i)=>s+i.q,0);
+  const b = $('#dbody');
+  if(!cart.length){ b.innerHTML = `<div class="empty">Your cart is empty.<br><br><button class="btn main" id="goShop">Browse the collection</button></div>`; return; }
+  const s = sub(), del = s >= (S.free_delivery_over||0) ? 0 : (S.delivery_fee||0);
+  b.innerHTML = cart.map((i,k) => { const p = findP(i.n), fi = Math.max(0,(p.finishes||[]).findIndex(f=>f.name===i.f)); return `<div class="line">${pic(p,fi)}<div><b>${esc(p.name)}</b><div class="muted">${esc(i.f)}${i.f?' · ':''}${money(p.price)}</div>
+    <div class="qty"><button data-dec="${k}" aria-label="One fewer">−</button><span style="min-width:24px;text-align:center">${i.q}</span><button data-inc="${k}" aria-label="One more">+</button></div></div><b class="price">${money(p.price*i.q)}</b></div>`; }).join('')
+   + `<div class="tot"><span>Subtotal</span><b>${money(s)}</b><span>Delivery</span><b>${del?money(del):'Free'}</b><span style="font-weight:700">Total</span><b style="font-size:20px">${money(s+del)}</b></div>`
+   + (del ? `<p class="muted">Add ${money(S.free_delivery_over-s)} more for free delivery.</p>` : '')
+   + `<h3 style="margin:16px 0 10px">Your details</h3><form id="co">
+     <label>Full name<input id="oname" required autocomplete="name"></label>
+     <label>Phone number<input id="ophone" required type="tel" autocomplete="tel"></label>
+     <label>Delivery area<input id="oarea" required placeholder="Neighbourhood, town"></label>
+     <label>Notes (optional)<textarea id="onotes" rows="2" placeholder="Gate colour, best time to call…"></textarea></label>
+     <button class="btn main" type="submit">Prepare my order</button></form><div id="out"></div>`;
+}
+function openCart(){ $('#drawer').classList.add('on'); $('#shade').classList.add('on'); }
+function closeCart(){ $('#drawer').classList.remove('on'); $('#shade').classList.remove('on'); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if(!t) return;
+  const d = t.dataset;
+  if(d.c){ cat = d.c; renderChips(); renderGrid(); }
+  else if(d.open) openP(+d.open);
+  else if(d.add) add(+d.add, 0);
+  else if(d.f){ selF = +d.f; selImg = ''; drawP(); }
+  else if(d.img){ selImg = d.img; drawP(); }
+  else if(d.inc){ cart[+d.inc].q++; save(); renderCart(); }
+  else if(d.dec){ const i = +d.dec; if(--cart[i].q < 1) cart.splice(i,1); save(); renderCart(); }
+  else if(t.id==='dadd'){ add(sel.i, selF); $('#dlg').close(); }
+  else if(t.id==='dclose') $('#dlg').close();
+  else if(t.id==='openCart') openCart();
+  else if(t.id==='closeCart') closeCart();
+  else if(t.id==='goShop'){ closeCart(); location.hash = 'shop'; }
+  else if(t.id==='copyOrder'){ navigator.clipboard.writeText(d.txt).then(()=>toast('Order copied'), ()=>toast('Copy not allowed here; select the text instead')); }
+});
+$('#shade').addEventListener('click', closeCart);
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeCart(); });
+$('#dlg').addEventListener('click', e => { if(e.target.id==='dlg') $('#dlg').close(); });
+$('#q').addEventListener('input', renderGrid);
+$('#sort').addEventListener('change', renderGrid);
+document.addEventListener('submit', e => {
+  if(e.target.id!=='co') return; e.preventDefault();
+  const txt = orderText({name:$('#oname').value.trim(), phone:$('#ophone').value.trim(), area:$('#oarea').value.trim(), notes:$('#onotes').value.trim()});
+  const out = $('#out'); out.innerHTML = '';
+  const pre = document.createElement('div'); pre.className = 'order'; pre.textContent = txt;
+  const wa = document.createElement('a'); wa.className = 'btn main'; wa.href = `https://wa.me/${String(S.whatsapp||'').replace(/\D/g,'')}?text=${encodeURIComponent(txt)}`; wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'Send order on WhatsApp';
+  const cp = document.createElement('button'); cp.className = 'btn'; cp.id = 'copyOrder'; cp.dataset.txt = txt; cp.textContent = 'Copy order';
+  const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap'; row.append(wa, cp);
+  const tip = document.createElement('p'); tip.className = 'muted'; tip.textContent = 'Your order is sent once you press Send in WhatsApp. We confirm by phone within a few hours.';
+  out.append(pre, row, tip);
+});
+
+const fb = id => { try { return JSON.parse($(id).textContent); } catch(e) { return {}; } };
+const load = u => fetch(u, {cache:'no-cache'}).then(r => { if(!r.ok) throw 0; return r.json(); });
+try { cart = JSON.parse(localStorage.getItem('shop-cart') || '[]'); } catch(e) { cart = []; }
+Promise.all([load('content/settings.json').catch(()=>fb('#fallbackSettings')), load('content/products.json').catch(()=>fb('#fallbackProducts'))])
+  .then(([s, p]) => { S = s || {}; P = ((p && p.products) || []).map((x,i) => ({...x, i, price:Number(x.price)||0})); renderShop(); });
+}
+</script>
+</body>
+</html>
