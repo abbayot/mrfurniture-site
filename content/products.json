@@ -37,7 +37,7 @@
       "category": "Kitchen"
     },
     {
-      "size": "W 82 × D 84 × H 90 cm",
+      "size": "",
       "finishes": [
         {
           "name": "Terracotta velvet",
@@ -60,17 +60,17 @@
           "photo": ""
         }
       ],
-      "price": 1250000,
-      "name": "Lulu armchair",
+      "price": 2000000,
+      "name": "Kitchen Cabinet",
       "build": "Beech frame, pocket springs",
-      "detail": "Fits beside any sofa",
-      "photo": "",
+      "detail": "",
+      "photo": "/images/uploads/kitchen_cabinet3.jpeg",
       "gallery": [],
       "tag": "",
       "in_stock": true,
-      "description": "A compact reading chair with a high back and solid arms.",
+      "description": "A kitchen cabinet pre-installed",
       "drawing": "arm",
-      "category": "Living"
+      "category": "Kitchen"
     },
     {
       "size": "",
