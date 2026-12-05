@@ -1,7 +1,7 @@
 {
   "products": [
     {
-      "size": "W 220 × D 92 × H 84 cm",
+      "size": "",
       "finishes": [
         {
           "name": "Sage linen",
@@ -24,17 +24,17 @@
           "photo": ""
         }
       ],
-      "price": 3300000,
-      "name": "Kito three-seater sofa",
-      "build": "Mvule hardwood frame",
-      "detail": "Removable, washable covers",
-      "photo": "",
+      "price": 2000000,
+      "name": "Kitchen Cabinet",
+      "build": "",
+      "detail": "",
+      "photo": "/images/uploads/kitchen_cabinet2.jpeg",
       "gallery": [],
-      "tag": "Bestseller",
+      "tag": "",
       "in_stock": true,
-      "description": "Deep seats, feather-wrapped cushions and a hardwood frame.",
+      "description": "The prices for the kitchen cabinets is UGX 2,000,000 per running meter, bottom and Up (shelves)",
       "drawing": "sofa",
-      "category": "Living"
+      "category": "Kitchen"
     },
     {
       "size": "W 82 × D 84 × H 90 cm",
