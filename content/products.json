@@ -115,7 +115,7 @@
       "category": "Bedroom"
     },
     {
-      "size": "W 120 × D 65 × H 42 cm",
+      "size": "",
       "finishes": [
         {
           "name": "Walnut",
@@ -133,17 +133,17 @@
           "photo": ""
         }
       ],
-      "price": 850000,
-      "name": "Ova coffee table",
-      "build": "Solid hardwood, oiled",
-      "detail": "Lower storage shelf",
-      "photo": "",
+      "price": 2000000,
+      "name": "Kitchen Cabinet",
+      "build": "",
+      "detail": "",
+      "photo": "/images/uploads/kitchen_cabinet4.jpeg",
       "gallery": [],
       "tag": "",
       "in_stock": true,
-      "description": "An oval top on splayed legs, with a lower shelf for books.",
+      "description": "Kitchen cabinet (white)",
       "drawing": "coffee",
-      "category": "Living"
+      "category": "Kitchen"
     },
     {
       "size": "",
