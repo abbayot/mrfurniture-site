@@ -190,7 +190,7 @@
       "category": "Bedroom"
     },
     {
-      "size": "W 90 × D 35 × H 190 cm",
+      "size": "",
       "finishes": [
         {
           "name": "Natural oak",
@@ -208,17 +208,17 @@
           "photo": ""
         }
       ],
-      "price": 1000000,
-      "name": "Stack bookshelf",
-      "build": "Adjustable shelves",
-      "detail": "Wall anchor included",
-      "photo": "",
+      "price": 2500000,
+      "name": "Kitchen Cabinet (Mahogany)",
+      "build": "",
+      "detail": "",
+      "photo": "/images/uploads/kitchen_cabinet5.jpeg",
       "gallery": [],
       "tag": "",
       "in_stock": true,
-      "description": "Five sturdy shelves that take a full load of books.",
+      "description": "Kitchen cabinet in mahogany color",
       "drawing": "shelf",
-      "category": "Living"
+      "category": "Kitchen"
     },
     {
       "size": "W 130 × D 60 × H 75 cm",
