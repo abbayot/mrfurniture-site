@@ -116,5 +116,3 @@ To put your local changes online, upload the changed files (`content/` and any n
 - **"Not Found" or a login error on /admin:** check that the username in `admin/config.yml` matches yours exactly (Step 3), and that the callback URL in your GitHub OAuth app is exactly `https://api.netlify.com/auth/done`.
 - **Changes don't show:** wait a minute, then refresh the page with Ctrl+F5, or pull down to refresh on a phone. In Netlify, the **Deploys** tab shows whether the last publish finished.
 - **Made a mistake?** Every change is saved in GitHub's history. In Netlify's **Deploys** tab you can click an older deploy and choose **Publish deploy** to roll back.
-Development environment successfully configured.
-Testing Netlify branch deployment.
