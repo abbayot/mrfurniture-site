@@ -9,6 +9,10 @@ backend:
 # It only takes effect at http://localhost, so it is safe to leave on.
 local_backend: true
 
+# Draft mode: admin changes are saved as drafts (each gets a free preview link)
+# and only reach the live site when you click Publish in the admin.
+publish_mode: editorial_workflow
+
 # Where uploaded photos are saved, and the web address they get
 media_folder: images/uploads
 public_folder: /images/uploads
