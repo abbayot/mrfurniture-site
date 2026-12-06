@@ -276,29 +276,31 @@ function drawP(){
   $('#dspec').innerHTML = [['Size',p.size],['Build',p.build],['Detail',p.detail],['Made in',S.make_time]].filter(r=>r[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
   const b = $('#dadd'); b.disabled = p.in_stock===false; b.textContent = p.in_stock===false ? 'Sold out' : 'Add to cart';
 }
-const save = () => { try { localStorage.setItem('shop-cart', JSON.stringify(cart)); } catch(e) {} };
-const findP = name => P.find(p => p.name === name);
+const save = () => { try { localStorage.setItem('shop-cart2', JSON.stringify(cart)); } catch(e) {} };
+/* products are told apart by name + main photo, so two products with the same name never mix in the cart */
+const findP = key => P.find(p => p.key === key);
+const label = p => P.filter(x => x.name === p.name).length > 1 && p.photo ? `${p.name} [photo: ${p.photo.split('/').pop()}]` : p.name;
 function add(i, fi){
   const p = P[i], fname = ((p.finishes||[])[fi||0] || {}).name || '';
-  const it = cart.find(x => x.n===p.name && x.f===fname);
-  it ? it.q++ : cart.push({n:p.name, f:fname, q:1});
+  const it = cart.find(x => x.k===p.key && x.f===fname);
+  it ? it.q++ : cart.push({k:p.key, f:fname, q:1});
   save(); renderCart(); toast(`${p.name}${fname?' ('+fname+')':''} added to cart`);
 }
 let tt;
 function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('on'), 2200); }
-const sub = () => cart.reduce((s,i) => s + (findP(i.n)?.price || 0) * i.q, 0);
+const sub = () => cart.reduce((s,i) => s + (findP(i.k)?.price || 0) * i.q, 0);
 function orderText(o){
   const s = sub(), del = s >= (S.free_delivery_over||0) ? 0 : (S.delivery_fee||0);
-  return `New order from the ${S.shop_name||''} website\n\n` + cart.map(i => `${i.q} × ${i.n}${i.f?' ('+i.f+')':''} - ${money(findP(i.n).price*i.q)}`).join('\n')
+  return `New order from the ${S.shop_name||''} website\n\n` + cart.map(i => { const p = findP(i.k); return `${i.q} × ${label(p)}${i.f?' ('+i.f+')':''} - ${money(p.price*i.q)}`; }).join('\n')
     + `\n\nSubtotal: ${money(s)}\nDelivery: ${del ? money(del) : 'Free'}\nTotal: ${money(s+del)}\n\nName: ${o.name}\nPhone: ${o.phone}\nDelivery area: ${o.area}` + (o.notes ? `\nNotes: ${o.notes}` : '') + `\nPayment: on delivery`;
 }
 function renderCart(){
-  cart = cart.filter(i => findP(i.n));
+  cart = cart.filter(i => findP(i.k));
   $('#count').textContent = cart.reduce((s,i)=>s+i.q,0);
   const b = $('#dbody');
   if(!cart.length){ b.innerHTML = `<div class="empty">Your cart is empty.<br><br><button class="btn main" id="goShop">Browse the collection</button></div>`; return; }
   const s = sub(), del = s >= (S.free_delivery_over||0) ? 0 : (S.delivery_fee||0);
-  b.innerHTML = cart.map((i,k) => { const p = findP(i.n), fi = Math.max(0,(p.finishes||[]).findIndex(f=>f.name===i.f)); return `<div class="line">${pic(p,fi)}<div><b>${esc(p.name)}</b><div class="muted">${esc(i.f)}${i.f?' · ':''}${money(p.price)}</div>
+  b.innerHTML = cart.map((i,k) => { const p = findP(i.k), fi = Math.max(0,(p.finishes||[]).findIndex(f=>f.name===i.f)); return `<div class="line">${pic(p,fi)}<div><b>${esc(p.name)}</b><div class="muted">${esc(i.f)}${i.f?' · ':''}${money(p.price)}</div>
     <div class="qty"><button data-dec="${k}" aria-label="One fewer">−</button><span style="min-width:24px;text-align:center">${i.q}</span><button data-inc="${k}" aria-label="One more">+</button></div></div><b class="price">${money(p.price*i.q)}</b></div>`; }).join('')
    + `<div class="tot"><span>Subtotal</span><b>${money(s)}</b><span>Delivery</span><b>${del?money(del):'Free'}</b><span style="font-weight:700">Total</span><b style="font-size:20px">${money(s+del)}</b></div>`
    + (del ? `<p class="muted">Add ${money(S.free_delivery_over-s)} more for free delivery.</p>` : '')
@@ -348,9 +350,9 @@ document.addEventListener('submit', e => {
 
 const fb = id => { try { return JSON.parse($(id).textContent); } catch(e) { return {}; } };
 const load = u => fetch(u, {cache:'no-cache'}).then(r => { if(!r.ok) throw 0; return r.json(); });
-try { cart = JSON.parse(localStorage.getItem('shop-cart') || '[]'); } catch(e) { cart = []; }
+try { cart = JSON.parse(localStorage.getItem('shop-cart2') || '[]'); } catch(e) { cart = []; }
 Promise.all([load('content/settings.json').catch(()=>fb('#fallbackSettings')), load('content/products.json').catch(()=>fb('#fallbackProducts'))])
-  .then(([s, p]) => { S = s || {}; P = ((p && p.products) || []).map((x,i) => ({...x, i, price:Number(x.price)||0})); renderShop(); });
+  .then(([s, p]) => { S = s || {}; P = ((p && p.products) || []).map((x,i) => ({...x, i, price:Number(x.price)||0, key:(x.name||'') + '|' + (x.photo||i)})); renderShop(); });
 }
 </script>
 </body>
